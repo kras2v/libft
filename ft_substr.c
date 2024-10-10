@@ -6,7 +6,7 @@
 /*   By: kvalerii <kvalerii@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/09 15:55:03 by kvalerii          #+#    #+#             */
-/*   Updated: 2024/10/09 16:53:05 by kvalerii         ###   ########.fr       */
+/*   Updated: 2024/10/10 15:59:18 by kvalerii         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,10 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	char		*res;
 	size_t		i;
 
+	if (!s)
+		return (NULL);
 	res = (char *)malloc((len + 1) * sizeof(char));
-	if (!res || start > ft_strlen(s))
+	if (!res)
 		return (NULL);
 	i = 0;
 	while (i < len && s[i + start] != '\0')
@@ -33,7 +35,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 /* #include <stdio.h>
 int	main()
 {
-	char *s = ft_substr("Hello, World!", 10, 3);
+	char *s = ft_substr("lorem ipsum dolor sit amet", 0, 10);
 	printf("%s", s);
 	free(s);
 } */
